@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
-const ChaveApiOmdb = '5262455f';
+const ChaveApiOmdb = import.meta.env.VITE_OMDB_API_KEY;
 const IdsImdbBanner = ['tt0111161', 'tt0068646', 'tt0468569'];
 
 const BannerDestaques = () => {

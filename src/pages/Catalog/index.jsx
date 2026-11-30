@@ -3,7 +3,7 @@ import BarraBusca from '../../components/SearchBar';
 import CardFilme from '../../components/CardFilme';
 import { FilmesPorCategoria, IdsImdbDestaque } from '../../dados/Filmes';
 
-const ChaveApiOmdb = '5262455f';
+const ChaveApiOmdb = import.meta.env.VITE_OMDB_API_KEY; //tive varios problemas com a api, a recomendacao da IA foi criar o env local
 const Categorias = ['All', ...Object.keys(FilmesPorCategoria)];
 
 const BuscarFilmePorId = async (IdImdb, SinalAborto) => {

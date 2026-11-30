@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
-const ChaveApiOmdb = '5262455f';
+const ChaveApiOmdb = import.meta.env.VITE_OMDB_API_KEY;
 
 const DetalhesFilme = () => {
   const { id: IdFilme } = useParams();
@@ -12,13 +12,10 @@ const DetalhesFilme = () => {
 
     const BuscarDetalhes = async () => {
       try {
-        const Parametros = new URLSearchParams({
-          i: IdFilme,
-          apikey: ChaveApiOmdb,
-        });
-        const Resposta = await fetch(`https://www.omdbapi.com/?${Parametros}`, {
-          signal: Controlador.signal,
-        });
+        const Resposta = await fetch(
+          `https://www.omdbapi.com/?apikey=${ChaveApiOmdb}&i=${encodeURIComponent(IdFilme)}`,
+          { signal: Controlador.signal }
+        );
 
         if (!Resposta.ok) {
           throw new Error(`OMDb request failed: ${Resposta.status}`);
@@ -56,7 +53,7 @@ const DetalhesFilme = () => {
     return (
       <main className="PaginaDetalhes">
         <p className="MensagemDetalhes MensagemDetalhesErro">{ResultadoAtual.Erro}</p>
-        <Link to="/" className="LinkVoltar">Back to home</Link>
+        <Link to="/catalogo" className="LinkVoltar">Back to catalog</Link>
       </main>
     );
   }
@@ -65,7 +62,7 @@ const DetalhesFilme = () => {
 
   return (
     <main className="PaginaDetalhes">
-      <Link to="/" className="LinkVoltar">← Back to collection</Link>
+      <Link to="/catalogo" className="LinkVoltar">← Back to collection</Link>
       <article className="DetalhesFilme">
         <div className="DetalhesFilmeCartaz">
           {Filme.Poster && Filme.Poster !== 'N/A' ? (

@@ -4,7 +4,7 @@ import CardFilme from '../../components/CardFilme';
 import BannerDestaques from '../../components/Banner';
 import { IdsImdbDestaque } from '../../dados/Filmes';
 
-const ChaveApiOmdb = '5262455f';
+const ChaveApiOmdb = import.meta.env.VITE_OMDB_API_KEY;
 
 const BuscarFilmePorId = async (IdImdb, SinalAborto) => {
     const Parametros = new URLSearchParams({
